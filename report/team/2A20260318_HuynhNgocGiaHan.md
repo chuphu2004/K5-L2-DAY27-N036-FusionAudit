@@ -16,7 +16,12 @@
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): `ket-qua/track_health_01..04.csv` (chạy `labkit --health`, 41 track); 2 luật nhánh B `points_drop` và `height_class` trong `scripts/fusion_checks_l2.py` (commit `f1998bf`).
+- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`):
+  - `ket-qua/track_health_01..04.csv`: chạy `labkit --health`, 41 track (commit `f1998bf`).
+  - 2 luật nhánh B `points_drop` và `height_class` trong `scripts/fusion_checks_l2.py` (commit `f1998bf`); không sinh cờ trên seq01–04, bật trong `rules_on` cho seq05.
+  - `ket-qua/flags_01..04.csv`: xuất bằng `ket-qua/thresholds.yaml` đã chốt, 8 cờ (seq01: 2, seq02: 0, seq03: 4, seq04: 2), khớp lần chạy kiểm độc lập của P4 (commit `6627c22`).
+  - Cột `checked`/`correct` trong `flags_01.csv` (2 cờ, theo 5 lượt xem của P1, commit `48c033f`) và `flags_03.csv` (4 cờ, theo nhật ký P3, commit `fafa650`, `5772590`), đối chiếu từng dòng với `ket-qua/audit_log.csv`.
+  - Cờ `moving_only` seq03 cam05: nhật ký ban đầu ghi xe đỗ và xe chạy "đều khớp"; mình giữ dòng cờ chưa điền và gửi số đo frame 0 (xe chạy track 7 lệch 18,4 px, xe đỗ track 3 lệch 1,6 px; frame 9: 9,4 px so với 0,2 px). P3 xem lại cùng ảnh (không tốn lượt), sửa finding thành track 7 lệch, track 3 khớp (commit `a252da9`); mình điền `yes/yes` (commit `5772590`).
 
 ## 4. Exit ticket (3 câu)
 
