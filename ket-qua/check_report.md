@@ -6,10 +6,10 @@ Số cờ báo dưới đây đã đối chiếu với `flags_01..04.csv` do P2 
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | 01 | 1 | — | — | — | — | P2 đã ghi `yes/yes`, nhưng chưa có dòng xem seq01 trong `audit_log.csv`; cần đối chiếu trước khi chốt. |
-| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | P3 xem lại frame 0/cam05: track 7 lệch 18,4 px, track 3 lệch 1,6 px; P2 ghi `yes/yes`. Frame 9 được mô tả là khớp, nên cần thận trọng với phạm vi 0–9 của cờ. |
+| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | P1 xem frame 7–8: cam03 từ khớp sang lệch, xe đỗ/chạy ở frame 8 lệch 19,1/22,2 px; P2 ghi `yes/yes`. |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | P3 xem lại cam05: frame 0 track 7/3 lệch 18,4/1,6 px; frame 9 lệch 9,4/0,2 px. P2 ghi `yes/yes`. |
 | size_plausible | 04 | 1 | — | — | — | — | track 5, frame 0–19; chờ xác nhận. |
-| size_drift | 01 | 1 | — | — | — | — | P2 đã ghi `yes/yes`, nhưng chưa có dòng xem seq01 trong `audit_log.csv`; cần đối chiếu trước khi chốt. |
+| size_drift | 01 | 1 | 1 | 1 | 0 | 1/1 | P1 xem frame 9–10: box track 3 dài 4,35→5,44 m, tràn sang xe khác; P2 ghi `yes/yes`. |
 | yaw_flip | 03 | 1 | 1 | 1 | 0 | 1/1 | P3 so frame 5 và 6: track 2 đổi hướng cuboid; cờ đúng. |
 | implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | P3 so frame 11 và 12: track 4 và 6 đổi ID; hai cờ đúng. |
 | no_support | 04 | 1 | — | — | — | — | track 90, frame 4–11; chờ xác nhận. |
@@ -49,13 +49,18 @@ Theo nửa sequence, cam01 lần lượt có xe đỗ/xe chạy 2,32/2,34 px (fr
 
 ## Ưu tiên kiểm chứng sequence 04
 
-Đây là **hai cờ chính thức trong `flags_04.csv`**, chưa được xác nhận bằng ảnh: `size_plausible` chỉ ra track 5 ở frame 0–19 (`l=9,50 m`, khoảng xe con 3,0–6,0 m); `no_support` chỉ ra track 90 ở frame 4–11 (`<10` điểm LiDAR trong box). Hai luật nhánh B `points_drop` và `height_class` không sinh cờ trên sequence này với ngưỡng đã chốt.
+Đây là **hai cờ chính thức trong `flags_04.csv`**: `size_plausible` chỉ ra track 5 ở frame 0–19 (`l=9,50 m`, khoảng xe con 3,0–6,0 m); `no_support` chỉ ra track 90 ở frame 4–11 (`<10` điểm LiDAR trong box). Hai luật nhánh B `points_drop` và `height_class` không sinh cờ trên sequence này với ngưỡng đã chốt.
 
-Kiểm tra số điểm LiDAR trong box bằng cùng hàm của bộ luật: track 5 có **357–386 điểm/frame** trong đủ 20 frame, nên vấn đề cần xem là kích thước hoặc lớp xe, không phải thiếu hỗ trợ LiDAR; 9 track xe còn lại (không tính track 90) dài trung vị **4,25–4,79 m**. Track 90 có **0 điểm/frame trong cả 8 frame 4–11**; cần xem ảnh để phân biệt box ma với đối tượng thật không được LiDAR ghi nhận. Các số này chưa thay thế xác nhận bằng ảnh.
+Kiểm tra số điểm LiDAR trong box bằng cùng hàm của bộ luật: track 5 có **357–386 điểm/frame** trong đủ 20 frame, nên vấn đề là kích thước hoặc lớp xe, không phải thiếu hỗ trợ LiDAR; 9 track xe còn lại (không tính track 90) dài trung vị **4,25–4,79 m**. Track 90 có **0 điểm/frame trong cả 8 frame 4–11**. Phần đối chiếu ảnh gốc và hình chiếu cho hai track nằm ngay dưới đây.
 
-Trước mỗi lượt mở ảnh trên CVAT, P4 báo P3 để ghi `audit_log.csv`; sau khi xem, P2 cập nhật `checked`/`correct` trong `flags_04.csv`. Chưa điền số cờ đúng/sai khi chưa có nhật ký xác nhận.
+P3 đã ghi trước hai lượt `sequence_04` frame 0/cam01/track 5 và frame 4/cam01/track 90 vào `audit_log.csv`. P4 đã xem đúng hai ảnh gốc và đối chiếu cuboid chiếu bằng `day27_geometry.py` (cùng phép chiếu mà CVAT v2.84 dùng), cùng detection 2D và điểm LiDAR:
 
-Đề xuất hai lượt đầu cho P3 điều phối (chưa mở): `sequence_04` frame 0, `cam01`, track 5 để xem box dài 9,50 m có ôm đúng một xe không; frame 4, `cam01`, track 90 để xem vị trí box không có điểm LiDAR có xe thật trên ảnh không. Phép chiếu số học cho thấy hai box đều nằm trong ảnh `cam01` (1920 × 1020); đây chỉ là cách chọn góc nhìn trước khi mở, không phải bằng chứng xác nhận.
+- **Track 5, frame 0:** box 3D dài 9,50 m; phần điểm LiDAR phía trên mặt đường trong box chỉ trải khoảng 4,77 m theo trục dài. Có xe thật tại vùng hình chiếu và 378 điểm LiDAR hỗ trợ, nhưng chiều dài nhãn vượt xe khoảng 4,73 m. Cờ `size_plausible` được bằng chứng ảnh + LiDAR ủng hộ; nghi lỗi kích thước cuboid (`LBL`), không phải box ma.
+- **Track 90, frame 4:** vùng box chiếu lên `cam01` là x≈1297–1466, y≈518–597, chủ yếu ở khoảng trống giữa hai xe; 0 điểm LiDAR phía trên mặt đường trong box, và detection 2D gần tâm nhất cách 157,3 px (> cổng ghép 120 px). Cờ `no_support` được bằng chứng ảnh + LiDAR ủng hộ; nghi box ma (`LBL` hoặc `MDL`, tùy nguồn tạo nhãn).
+
+Đây là phép xem ảnh gốc với hình chiếu tính từ calibration; agent chưa tự thao tác giao diện CVAT. Đã chạy YOLO11x của `autolabel_yolov` trên đúng hai ảnh: mô hình trả về 0 detection ở cả hai. Ảnh lab là cảnh dựng bằng các khối màu, nên kết quả YOLO không đủ để xác nhận hoặc bác bỏ hai cờ; kết luận sơ bộ ở trên dựa vào ảnh gốc, calibration và LiDAR. Cần P4 đối chiếu lại cùng hai frame trong job CVAT, P3 hoàn thiện `finding`, rồi P2 điền `checked/correct` vào `flags_04.csv` trước khi chốt precision ở bảng trên. Không đưa ảnh hoặc ảnh chụp vào repo.
+
+Hai lượt trên đã được ghi trước khi mở ảnh; xem lại chính các ảnh này để đối chiếu trong CVAT không tiêu thêm quỹ lượt.
 
 ## Sequence sạch và điều chỉnh ngưỡng
 
