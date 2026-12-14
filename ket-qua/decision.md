@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27
 
-Ngưỡng được khóa ở tag `lock-d27` (`771a07c`), trước lần chạy duy nhất trên `sequence_05`. Với lỗi cuboid 3D, quyết định sửa track áp dụng cho cả ba camera; cùng một cờ được nhắc ở nhiều dòng `qc6.csv` nhưng chỉ tính một lần trong tổng số cờ. `sequence_01..04` có 8/8 cờ đã xem và đúng. Ba cờ holdout còn chờ P5 xác nhận trên CVAT, P3 hoàn thiện nhật ký và P2 điền `checked/correct`.
+Ngưỡng được khóa ở tag `lock-d27` (`771a07c`), trước lần chạy duy nhất trên `sequence_05`. Với lỗi cuboid 3D, quyết định sửa track áp dụng cho cả ba camera; cùng một cờ được nhắc ở nhiều dòng `qc6.csv` nhưng chỉ tính một lần trong tổng số cờ. `sequence_01..04` có 8/8 cờ đã xem và đúng; `sequence_05` có 3/3 cờ đúng theo 6 lượt ảnh camera và hình chiếu do P5 kiểm, P5 ghi `finding` trong `audit_log.csv`, P2 ghi `yes/yes` trong `flags_holdout.csv`. Tổng cộng 11/11 cờ đúng trên 22 lượt mở ảnh đã ghi.
 
 | Sequence | Đơn vị nhỏ nhất | Quyết định | Bằng chứng số | Điều kiện mở lại |
 | --- | --- | --- | --- | --- |
@@ -15,8 +15,8 @@ Ngưỡng được khóa ở tag `lock-d27` (`771a07c`), trước lần chạy d
 | 04 | Cuboid track 5 frame 0 đến 19 · cả ba camera | **Rework · LBL** | CVAT hiển thị `L=9.5 m`; điểm LiDAR của xe chỉ trải khoảng 4.77 m theo trục dài và có 357–386 điểm/frame. | Chỉnh box ôm đúng xe và điểm LiDAR trên 20 frame; chạy lại `size_plausible` hết cờ. |
 | 04 | Cuboid track 90 frame 4 đến 11 · cả ba camera | **Rework · LBL** | CVAT frame 4 `cam01`: box chủ yếu ở khoảng trống; 0 điểm LiDAR trong cả 8 frame. | Xóa box ma hoặc gắn lại vào đúng đối tượng nếu chứng minh có xe; chạy lại `no_support` hết cờ. |
 | 04 | Các camera/track ngoài track 5 và 90 | **Release** | Chênh trung vị xe chạy trừ xe đỗ trên cam01/03/05 lần lượt -0.49/+1.13/-0.77 px, đều < ngưỡng 6 px. | — |
-| 05 | `cam01` từ frame 12 đến 19 | **Hold · nghi SNS** | Cờ holdout `calib_step=0.75°`; xe đỗ/chạy 2.3/2.1 px trước frame 12 → 13.4/12.4 px sau đó. Chưa có `finding` CVAT. | P5 xem các lượt frame 11–12 đã ghi trước; P3 hoàn thiện `finding`, P2 điền cờ. Nếu cùng lệch ở xe đỗ/chạy thì hiệu chỉnh `cam01` và kiểm < 0.5°. |
-| 05 | Cuboid track 3 và 8 ở chuyển tiếp frame 14 → 15 · cả ba camera | **Hold · nghi LBL** | Hai cờ `implied_speed` 95 và 91 m/s, chưa có `finding` CVAT. | P5 xem các lượt frame 14–15 đã ghi trước; P3 hoàn thiện `finding`, P2 điền cờ. Nếu đổi ID thì sửa hai track và chạy lại `implied_speed`. |
-| 05 | Phần còn lại của sequence | **Hold** | Chưa chốt 3 cờ holdout; không suy ra Release từ các cờ chưa xác nhận. | Chốt các lượt CVAT và kết quả cờ trước khi bàn giao phần còn lại. |
+| 05 | `cam01` từ frame 12 đến 19 | **Rework · SNS** | `calib_step=0.75°`; frame 11 xe đỗ lệch 2.9 px, frame 12 xe đỗ/chạy lệch 14.6/11.4 px cùng chiều; cả đoạn sau 13.4/12.4 px. P5 xác nhận cờ đúng. | Hiệu chỉnh ngoại tham số `cam01` từ frame 12; chạy lại để `calib_step` < 0.5° và cả xe đỗ/chạy khớp ảnh. |
+| 05 | Cuboid track 3 và 8 ở chuyển tiếp frame 14 → 15 · cả ba camera | **Rework · LBL** | Hai cờ `implied_speed` 95 và 91 m/s; ảnh `cam05` và tọa độ cho thấy track 3 nhận xe chạy tím còn track 8 nhận xe đỗ vàng chanh ở frame 15. P5 xác nhận hai cờ đúng. | Tách lại ID hai xe từ frame 15; chạy lại `implied_speed` hết hai cờ và kiểm liên tục track qua frame 14–15. |
+| 05 | Phần còn lại của sequence | **Release** | Lần chạy holdout với ngưỡng khóa chỉ sinh 3 cờ trên và cả 3 đã xác nhận. | — |
 
-`Hold` của sequence 05 là tạm thời theo bằng chứng hiện có; không đổi `thresholds.yaml` sau tag. Quyết định chỉ chuyển thành `Rework` hoặc `Release` sau khi nhật ký và cờ holdout được hoàn thiện.
+Không đổi `thresholds.yaml` sau tag. Bằng chứng xác nhận `sequence_05` đến từ ảnh camera và hình chiếu tính từ calibration do P5 xem; task CVAT 81 không có trên máy P4 nên P4 chưa tự đối chiếu giao diện của task này.
