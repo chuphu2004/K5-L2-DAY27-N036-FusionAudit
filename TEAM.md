@@ -17,7 +17,7 @@
 |   2 | Huỳnh Ngọc Gia Hân | 2A20260318 | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
 |   3 | Tùng (tự điền họ tên đầy đủ) | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
 |   4 | Phong (tự điền họ tên đầy đủ) | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
-|   5 | Phú (tự điền họ tên đầy đủ) | ...  | ...   | P5      | Điều phối (giữ giờ, 5 slide) |
+|   5 | Chu Thiên Phú | 2A202603114 | chuphu2004@gmail.com | P5      | Điều phối (giữ giờ, 5 slide) |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
