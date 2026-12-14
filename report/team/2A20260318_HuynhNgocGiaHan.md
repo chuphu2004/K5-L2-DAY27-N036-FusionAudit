@@ -10,9 +10,9 @@
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
 - Ngưỡng đã đề xuất và con số làm căn cứ: hai ngưỡng cho 2 luật nhánh B mình viết. `points_drop_ratio: 0.3`: trên seq 01–04, tỉ lệ số điểm LiDAR trong box so với 3 frame trước thấp nhất là 0,70 (seq02 track 7 frame 18: 348/499 điểm), nên 0,3 chỉ bắt box tụt điểm đột ngột chứ không bắt dao động bình thường. `height_dev_m: 0.4`: mọi box `Car` cao 1,46–1,59 m, lệch trung vị < 0,1 m, nên 0,4 m nằm xa đuôi phân bố.
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): ...
-- Một lần đổi ý khi thấy số liệu mới: ...
-- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: ...
+- Kết quả kiểm cờ trên sequence mình phụ trách: `flags_02.csv` có 0 cờ sau khi chạy với ngưỡng nhóm đã chốt. Hồ sơ hiện chưa có lượt xác nhận cờ trên CVAT của P2.
+- Một lần điều chỉnh ngưỡng theo số liệu: Mình đề xuất `points_drop_ratio: 0.3` ban đầu. Nhóm chốt `0.5` để bắt các trường hợp box mất hơn nửa số điểm so với mức cao nhất trong ba frame trước. Tỉ lệ số điểm còn lại thấp nhất đo được trên seq01–04 là `348/499 ≈ 0,70` (seq02, track 7, frame 18), vẫn cao hơn ngưỡng `0.5`.
+- Dấu hiệu mình tin nhất để phân biệt calibration và đồng bộ: So độ lệch hình chiếu của xe đỗ và xe chạy trên cùng camera, trong cùng khoảng frame. Ở seq01 cam03 (frame 10–19), cả hai nhóm đều lệch nhiều, lần lượt `18,52 px` và `20,37 px`, nên nghi calibration. Ở seq03 cam05, trung vị của xe đỗ là `2,08 px` và xe chạy là `9,59 px`, nên nghi lệch đồng bộ. Các số này lấy từ `ket-qua/check_report.md`.
 
 ## 3. Bằng chứng
 
@@ -21,8 +21,8 @@
 ## 4. Exit ticket (3 câu)
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời: Nhiều khả năng là lệch đồng bộ thời gian giữa ảnh camera và LiDAR/nhãn, không phải calibration. Nếu calibration sai thì camera bị xoay nên mọi hộp đều dời như nhau, cả xe đỗ lẫn xe chạy. Ở đây xe đỗ khớp mà chỉ xe chạy lệch, đúng chữ ký `moving_only`: độ lệch đến từ quãng đường xe đi được trong khoảng lệch thời gian, nên tăng theo tốc độ. Mã nguyên nhân: `SNS` (cảm biến/đồng hồ không đồng bộ), hoặc `PRC` nếu lệch do bước xử lý ghép timestamp. Để chắc chắn, so độ lệch của vài xe chạy ở tốc độ khác nhau: nếu lệch tăng gần tuyến tính theo tốc độ (hồi quy có hệ số dốc khác 0, hệ số chặn ≈ 0) thì là đồng bộ.
+   - Trả lời: Mình nghi camera và LiDAR bị lệch thời gian. Giữa hai thời điểm ghi dữ liệu, xe chạy đã đổi vị trí còn xe đỗ vẫn ở đó. Đây là dấu hiệu `moving_only`. Nếu calibration sai, hình chiếu của cả xe đỗ lẫn xe chạy thường bị lệch trên camera đó. Mình dùng mã `SNS` nếu lỗi do đồng hồ cảm biến, hoặc `PRC` nếu lỗi ở bước ghép timestamp.
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: Sequence 05 là dữ liệu giữ lại để đo xem bộ ngưỡng có tổng quát hóa không. Nếu nhìn kết quả seq 05 rồi mới chỉnh ngưỡng thì ngưỡng bị "học" theo chính dữ liệu kiểm tra: số cờ đúng trông đẹp hơn thực tế, và không còn cách nào biết bộ ngưỡng có hoạt động trên lô dữ liệu mới hay không. Khóa ngưỡng bằng tag `lock-d27` trước khi chạy giúp kết quả hold-out trung thực và kiểm chứng được: coach chấm đúng commit mà tag trỏ tới, nên ngưỡng sửa sau tag không được tính.
+   - Trả lời: Nhóm dùng sequence 05 để xem bộ ngưỡng đã chốt có hoạt động trên dữ liệu mới không. Nếu xem kết quả rồi chỉnh ngưỡng, mình đã dùng chính dữ liệu kiểm tra để chọn ngưỡng. Tag `lock-d27` ghi lại commit chứa bộ ngưỡng mà nhóm dùng cho lần chạy đó.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Trả lời: 80 m/s ≈ 288 km/h, không thể là tốc độ thật của xe con, nên tâm box đã nhảy bất thường giữa hai frame. Hai nguyên nhân có thể: (1) **nhầm ID (ID switch)**: cùng một `track_id` bị gán sang một xe khác ở xa, nên tâm box nhảy sang vị trí xe kia; (2) **box sai ở một frame**: người gán nhãn đặt lệch/kéo nhầm cuboid ở một frame (hoặc box ma), xe vẫn là xe đó nhưng box rời khỏi thân xe và điểm LiDAR. Cả hai đều mã `LBL`. Một lượt mở ảnh để phân biệt: mở frame ngay sau bước nhảy, trên camera đang nhìn thấy track đó. Nếu box nằm khít trên **một xe khác** thì là ID switch; nếu box nằm lệch khỏi xe, chỗ trống hoặc không ôm điểm LiDAR nào thì là box sai.
+   - Trả lời: 80 m/s tương đương 288 km/h, là tốc độ suy ra rất bất thường trong cảnh này. Mình nghi hai lỗi thuộc mã `LBL`: nhầm ID hoặc đặt lệch cuboid. Mình mở đúng một ảnh ở `frame_to`, ngay sau bước nhảy, trên camera thấy được vùng box. Nếu box ôm một xe khác, mình nghi `track_id` đã bị gán nhầm sang xe đó. Nếu box lệch khỏi thân xe hoặc nằm ở chỗ trống, mình nghi cuboid bị đặt sai.
