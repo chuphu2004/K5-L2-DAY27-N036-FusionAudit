@@ -7,7 +7,7 @@ Số cờ báo dưới đây đã đối chiếu với `flags_01..04.csv` do P2 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | 01 | 1 | — | — | — | — | P2 đã ghi `yes/yes`, nhưng chưa có dòng xem seq01 trong `audit_log.csv`; cần đối chiếu trước khi chốt. |
-| moving_only | 03 | 1 | — | — | — | — | P3 xem frame 0 và 9, mô tả hai xe đều khớp; số đo lại báo chênh 9,7 px. Cần xem lại và chốt với P2. |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | P3 xem lại frame 0/cam05: track 7 lệch 18,4 px, track 3 lệch 1,6 px; P2 ghi `yes/yes`. Frame 9 được mô tả là khớp, nên cần thận trọng với phạm vi 0–9 của cờ. |
 | size_plausible | 04 | 1 | — | — | — | — | track 5, frame 0–19; chờ xác nhận. |
 | size_drift | 01 | 1 | — | — | — | — | P2 đã ghi `yes/yes`, nhưng chưa có dòng xem seq01 trong `audit_log.csv`; cần đối chiếu trước khi chốt. |
 | yaw_flip | 03 | 1 | 1 | 1 | 0 | 1/1 | P3 so frame 5 và 6: track 2 đổi hướng cuboid; cờ đúng. |

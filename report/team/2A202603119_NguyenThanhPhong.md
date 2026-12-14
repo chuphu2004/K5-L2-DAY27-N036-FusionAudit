@@ -12,13 +12,13 @@
 - Ngưỡng đã soát và số làm căn cứ: `moving_px: 6.0`. Ở các camera × frame bình thường, chênh trung vị xe chạy trừ xe đỗ tối đa 4,5 px; đoạn nghi lệch đồng bộ ở `sequence_03`/`cam05` có chênh 6,3–13,8 px. Ngưỡng 6,0 nằm giữa hai nhóm. Nhóm đã chốt giá trị này trong `ket-qua/thresholds.yaml` trước holdout.
 - Cờ của tôi trên CVAT: `sequence_04` có `size_plausible` cho track 5 ở frame 0–19 (`l=9,50 m`) và `no_support` cho track 90 ở frame 4–11 (0 điểm LiDAR trong box tại cả 8 frame). Tôi **chưa mở ảnh để xác nhận đúng/sai**; cần P3 ghi lượt vào `audit_log.csv` trước khi xem. Vị trí dự kiến kiểm đầu tiên: frame 0/cam01/track 5 và frame 4/cam01/track 90.
 - Một lần đổi nhận định khi thấy số liệu mới: cờ kích thước của track 5 thoạt đầu có thể gợi ý box ma, nhưng phép đếm LiDAR cho thấy 357–386 điểm/frame trong suốt 20 frame. Vì vậy tôi chuyển trọng tâm kiểm từ “có đối tượng không?” sang “box dài quá mức hay nhãn lớp xe sai?”. Chưa khẳng định nguyên nhân khi chưa xem ảnh.
-- Dấu hiệu tin nhất để phân biệt calibration với đồng bộ: so cùng camera, cùng khoảng frame giữa xe đỗ và xe chạy. `sequence_01`/`cam03` lệch cả hai nhóm (15,84 và 13,28 px trên toàn sequence; 18,52 và 20,37 px ở frame 10–19), nghi calibration. `sequence_03`/`cam05` xe đỗ lệch 2,08 px còn xe chạy 9,59 px, chênh +7,51 px, nghi đồng bộ. Đây là chữ ký số liệu, vẫn cần xác nhận bằng ảnh.
+- Dấu hiệu tin nhất để phân biệt calibration với đồng bộ: so cùng camera, cùng khoảng frame giữa xe đỗ và xe chạy. `sequence_01`/`cam03` lệch cả hai nhóm (15,84 và 13,28 px trên toàn sequence; 18,52 và 20,37 px ở frame 10–19), nghi calibration. `sequence_03`/`cam05` xe đỗ lệch 2,08 px còn xe chạy 9,59 px, chênh +7,51 px; P3 đã xem lại frame 0 và ghi track 7 lệch 18,4 px so với track 3 chỉ 1,6 px. Dòng `moving_only` đã được P2 đánh dấu đúng; frame 9 vẫn cần thận trọng khi diễn giải phạm vi vì nhật ký mô tả xe khớp.
 
 ## 3. Bằng chứng và tình trạng
 
 - Tôi đã đối chiếu `ket-qua/flags_01..04.csv` với bộ luật bằng ngưỡng đã chốt: 8 cờ tổng cộng, 2 cờ ở `sequence_04`.
 - Bảng 12 camera × sequence, số quan sát, trung vị pixel và phần số điểm LiDAR của hai track tôi phụ trách nằm trong `ket-qua/check_report.md`.
-- Task CVAT local của `sequence_04` đã có 20 frame 3D và 11 track cuboid. Chưa có lượt mở ảnh hợp lệ trong `audit_log.csv`, nên chưa có precision thực nghiệm, `qc6.csv` hoặc quyết định cuối cùng cho hai cờ.
+- Task CVAT local của `sequence_04` đã có 20 frame 3D và 11 track cuboid. `audit_log.csv` hiện có 9 lượt của sequence 03 nhưng **chưa có lượt sequence 04**, nên hai cờ tôi phụ trách chưa có precision thực nghiệm hoặc quyết định cuối cùng.
 
 ## 4. Exit ticket
 
