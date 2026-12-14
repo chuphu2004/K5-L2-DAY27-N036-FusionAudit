@@ -2,14 +2,14 @@
 
 ## Precision theo luật
 
-Số cờ báo dưới đây đã đối chiếu với `flags_01..04.csv` do P2 xuất bằng `ket-qua/thresholds.yaml`: tổng cộng 8 cờ, khớp lần chạy kiểm độc lập của P4. Số đã xem/đúng/sai của sequence 03 tạm lấy từ `audit_log.csv` do P3 ghi; P2 cần đồng bộ `checked`/`correct` trong `flags_03.csv` trước khi khóa mốc T3. Precision ghi **đúng/đã xem**, không suy từ cờ chưa kiểm.
+Số cờ báo dưới đây đã đối chiếu với `flags_01..04.csv` do P2 xuất bằng `ket-qua/thresholds.yaml`: tổng cộng 8 cờ, khớp lần chạy kiểm độc lập của P4. Chỉ chốt precision khi `checked`/`correct` trong cờ khớp với nhật ký xem ảnh. Precision ghi **đúng/đã xem**, không suy từ cờ chưa kiểm.
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | 01 | 1 | — | — | — | — | cam03, frame 8–19; chờ xác nhận. |
-| moving_only | 03 | 1 | 1 | 0 | 1 | 0/1 | P3 xem frame 0 và 9: xe đỗ và xe chạy đều khớp ảnh; cờ sai. |
+| calib_step | 01 | 1 | — | — | — | — | P2 đã ghi `yes/yes`, nhưng chưa có dòng xem seq01 trong `audit_log.csv`; cần đối chiếu trước khi chốt. |
+| moving_only | 03 | 1 | — | — | — | — | P3 xem frame 0 và 9, mô tả hai xe đều khớp; số đo lại báo chênh 9,7 px. Cần xem lại và chốt với P2. |
 | size_plausible | 04 | 1 | — | — | — | — | track 5, frame 0–19; chờ xác nhận. |
-| size_drift | 01 | 1 | — | — | — | — | track 3, frame 10–19; chờ xác nhận. |
+| size_drift | 01 | 1 | — | — | — | — | P2 đã ghi `yes/yes`, nhưng chưa có dòng xem seq01 trong `audit_log.csv`; cần đối chiếu trước khi chốt. |
 | yaw_flip | 03 | 1 | 1 | 1 | 0 | 1/1 | P3 so frame 5 và 6: track 2 đổi hướng cuboid; cờ đúng. |
 | implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | P3 so frame 11 và 12: track 4 và 6 đổi ID; hai cờ đúng. |
 | no_support | 04 | 1 | — | — | — | — | track 90, frame 4–11; chờ xác nhận. |
