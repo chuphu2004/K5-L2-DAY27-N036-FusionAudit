@@ -4,7 +4,7 @@
 
 - Tên nhóm (mã nhóm): N036
 - Lớp / Level: L2
-- Nhánh thực hiện: A / B / C
+- Nhánh thực hiện: B
 - Repo nhóm: `K5-L2-DAY27-N036-FusionAudit`
 
 ## Thành viên
