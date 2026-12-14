@@ -2,22 +2,42 @@
 
 ## Precision theo luật
 
-Đếm từ `flags_01..04.csv` sau khi P2 xuất cờ bằng ngưỡng đã chốt; chỉ tính cờ có `checked=yes`. Cột precision ghi **đúng/đã xem**, không suy từ cờ chưa kiểm.
+Số cờ báo dưới đây là kết quả P4 chạy lại tám luật bằng `ket-qua/thresholds.yaml` trên bốn sequence, để đối chiếu với `flags_01..04.csv` P2 sẽ xuất. Chỉ tính cờ có `checked=yes` vào cột đã xem; precision ghi **đúng/đã xem**, không suy từ cờ chưa kiểm.
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | Chờ cờ chính thức | — | — | — | — | — | |
-| moving_only | Chờ cờ chính thức | — | — | — | — | — | |
-| size_plausible | Chờ cờ chính thức | — | — | — | — | — | |
-| size_drift / yaw_flip | Chờ cờ chính thức | — | — | — | — | — | |
-| implied_speed | Chờ cờ chính thức | — | — | — | — | — | |
-| no_support | Chờ cờ chính thức | — | — | — | — | — | |
-| points_drop (nhánh B) | Chờ cờ chính thức | — | — | — | — | — | Chỉ tính khi có trong `rules_on`. |
-| height_class (nhánh B) | Chờ cờ chính thức | — | — | — | — | — | Chỉ tính khi có trong `rules_on`. |
+| calib_step | 01 | 1 | — | — | — | — | cam03, frame 8–19; chờ xác nhận. |
+| moving_only | 03 | 1 | — | — | — | — | cam05, frame 0–9; chờ xác nhận. |
+| size_plausible | 04 | 1 | — | — | — | — | track 5, frame 0–19; chờ xác nhận. |
+| size_drift | 01 | 1 | — | — | — | — | track 3, frame 10–19; chờ xác nhận. |
+| yaw_flip | 03 | 1 | — | — | — | — | track 2, frame 6–9; chờ xác nhận. |
+| implied_speed | 03 | 2 | — | — | — | — | track 4 và 6, frame 11–12; chờ xác nhận. |
+| no_support | 04 | 1 | — | — | — | — | track 90, frame 4–11; chờ xác nhận. |
+| points_drop (nhánh B) | 01–04 | 0 | 0 | 0 | 0 | — | Không có cờ để xem. |
+| height_class (nhánh B) | 01–04 | 0 | 0 | 0 | 0 | — | Không có cờ để xem. |
 
-## Độ lệch hình chiếu: xe đỗ và xe chạy trên sequence 04
+## Độ lệch hình chiếu: xe đỗ và xe chạy theo camera
 
-Số dưới đây được tính từ `residuals()` trong `scripts/fusion_checks_l2.py` trên `sequence_04` hiện có. Mỗi độ lệch là khoảng cách pixel giữa tâm cuboid 3D chiếu lên ảnh và tâm detection 2D gần nhất trong cổng ghép 120 px. Script phân xe chạy khi tốc độ track > 1,0 m/s. `n` là số quan sát frame × track có phép ghép, **không phải số lượt mở ảnh**.
+Số dưới đây được tính từ `residuals()` trong `scripts/fusion_checks_l2.py` trên `sequence_01..04` hiện có, với `ket-qua/thresholds.yaml` đã chốt. Mỗi độ lệch là khoảng cách pixel giữa tâm cuboid 3D chiếu lên ảnh và tâm detection 2D gần nhất trong cổng ghép 120 px. Script phân xe chạy khi tốc độ track > 3,0 m/s. `n` là số quan sát frame × track có phép ghép, **không phải số lượt mở ảnh**.
+
+| Sequence | Camera | Xe đỗ: trung vị px (n) | Xe chạy: trung vị px (n) | Xe chạy trừ xe đỗ, px |
+| --- | --- | ---: | ---: | ---: |
+| 01 | cam01 | 2,41 (120) | 2,01 (69) | -0,40 |
+| 01 | cam03 | 15,84 (80) | 13,28 (69) | -2,56 |
+| 01 | cam05 | 2,44 (100) | 2,15 (60) | -0,29 |
+| 02 | cam01 | 1,70 (100) | 2,31 (70) | +0,61 |
+| 02 | cam03 | 1,60 (60) | 3,06 (71) | +1,46 |
+| 02 | cam05 | 2,07 (80) | 2,50 (60) | +0,43 |
+| 03 | cam01 | 2,19 (120) | 1,71 (69) | -0,48 |
+| 03 | cam03 | 2,05 (80) | 2,23 (69) | +0,18 |
+| 03 | cam05 | 2,08 (100) | 9,59 (61) | +7,51 |
+| 04 | cam01 | 2,58 (120) | 2,09 (76) | -0,49 |
+| 04 | cam03 | 1,79 (60) | 2,92 (76) | +1,13 |
+| 04 | cam05 | 3,08 (80) | 2,31 (63) | -0,77 |
+
+`sequence_01` cam03 lệch ở cả hai nhóm xe; trong frame 10–19, trung vị xe đỗ/xe chạy là 18,52/20,37 px, phù hợp nghi vấn calibration từ khoảng frame 8 mà P1 đã nêu. `sequence_03` cam05 có xe đỗ 2,08 px và xe chạy 9,59 px; chênh 7,51 px phù hợp nghi vấn đồng bộ. Đây là chữ ký **từ số liệu**, cần đối chiếu cờ và CVAT trước khi xác nhận nguyên nhân.
+
+### Chi tiết sequence 04 do P4 phụ trách
 
 | Camera | Xe đỗ: trung vị px (n) | Xe chạy: trung vị px (n) | Xe chạy trừ xe đỗ, px |
 | --- | ---: | ---: | ---: |
