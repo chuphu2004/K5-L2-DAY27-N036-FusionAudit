@@ -23,9 +23,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 4 (0,36 m/s) · lệch hình chiếu frame 0: cam01 1,6 px, cam03 1,3 px, cam05 2,9 px → LiDAR, ảnh, cuboid khớp
+- Xe chạy track: 7 (13,05 m/s) · lệch frame 0: cam01 0,8 px, cam03 3,0 px, cam05 2,3 px → khớp
+- Nhân chứng đang bất đồng (nếu có): không có ở frame 0 (mọi track ≤ 3,4 px trên cả 3 camera). Nhưng trung vị cả sequence của cam03 là 15,8 px (xe đỗ) và 13,3 px (xe chạy), so với ~2 px ở cam01/cam05: cam03 lệch đều cả xe đỗ lẫn xe chạy ở frame sau → nghi calibration, cần soát ở T3.
 
 ## Cá nhân
 
