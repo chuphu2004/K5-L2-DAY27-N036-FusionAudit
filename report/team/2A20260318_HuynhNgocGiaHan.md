@@ -4,19 +4,19 @@
 
 - Họ tên: Huỳnh Ngọc Gia Hân
 - MSSV: 2A20260318
-- Email: ...
+- Email: huynh.han.ctc@gmail.com 
 - Bí danh & vai trò trong nhóm: P2 · Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp); phụ trách phân tích `sequence_02`
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-- Ngưỡng đã đề xuất và con số làm căn cứ: ...
+- Ngưỡng đã đề xuất và con số làm căn cứ: hai ngưỡng cho 2 luật nhánh B mình viết. `points_drop_ratio: 0.3`: trên seq 01–04, tỉ lệ số điểm LiDAR trong box so với 3 frame trước thấp nhất là 0,70 (seq02 track 7 frame 18: 348/499 điểm), nên 0,3 chỉ bắt box tụt điểm đột ngột chứ không bắt dao động bình thường. `height_dev_m: 0.4`: mọi box `Car` cao 1,46–1,59 m, lệch trung vị < 0,1 m, nên 0,4 m nằm xa đuôi phân bố.
 - Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): ...
 - Một lần đổi ý khi thấy số liệu mới: ...
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: ...
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): ...
+- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): `ket-qua/track_health_01..04.csv` (chạy `labkit --health`, 41 track); 2 luật nhánh B `points_drop` và `height_class` trong `scripts/fusion_checks_l2.py` (commit `f1998bf`).
 
 ## 4. Exit ticket (3 câu)
 
