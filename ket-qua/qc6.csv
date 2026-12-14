@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,size_drift:1,0,LBL,Rework,Sửa cuboid track 3 frame 10-19 cho ôm xe dài khoảng 4.35 m; giữ các track khác
+sequence_01,cam03,8,khong,calib_step:1;size_drift:1,0,SNS,Rework,Hiệu chỉnh cam03 từ frame 8 để calib_step dưới 0.5 deg và sửa track 3 frame 10-19
+sequence_01,cam05,,khong,size_drift:1,0,LBL,Rework,Sửa cuboid track 3 frame 10-19 cho ôm xe dài khoảng 4.35 m; giữ các track khác
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,yaw_flip:1;implied_speed:2,0,LBL,Rework,Sửa yaw track 2 giữa frame 5-6 và tách lại ID track 4/6 tại frame 12
+sequence_03,cam03,,khong,yaw_flip:1;implied_speed:2,0,LBL,Rework,Sửa yaw track 2 giữa frame 5-6 và tách lại ID track 4/6 tại frame 12
+sequence_03,cam05,,co,moving_only:1;yaw_flip:1;implied_speed:2,0,SNS,Rework,Đồng bộ cam05 frame 0-9 để chênh xe chạy trừ xe đỗ dưới 6 px và sửa track 2/4/6
+sequence_04,cam01,,khong,size_plausible:1;no_support:1,0,LBL,Rework,Chỉnh track 5 frame 0-19 theo xe khoảng 4.77 m và xóa box ma track 90 frame 4-11
+sequence_04,cam03,,khong,size_plausible:1;no_support:1,0,LBL,Rework,Chỉnh track 5 frame 0-19 theo xe khoảng 4.77 m và xóa box ma track 90 frame 4-11
+sequence_04,cam05,,khong,size_plausible:1;no_support:1,0,LBL,Rework,Chỉnh track 5 frame 0-19 theo xe khoảng 4.77 m và xóa box ma track 90 frame 4-11
+sequence_05,cam01,12,chua_kiem,0,0,,Hold,P5 đối chiếu CVAT frame 11-12 xe đỗ/chạy và frame 14-15 track 3/8; P3 hoàn thiện finding rồi P2 điền cờ
+sequence_05,cam03,,chua_kiem,0,0,,Hold,P5 xác nhận track 3/8 tại frame 14-15 trên CVAT; P3 hoàn thiện finding rồi P2 điền cờ
+sequence_05,cam05,,chua_kiem,0,0,,Hold,P5 xác nhận track 3/8 tại frame 14-15 trên CVAT; P3 hoàn thiện finding rồi P2 điền cờ
