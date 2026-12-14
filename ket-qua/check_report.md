@@ -64,4 +64,15 @@ Hai lượt trên đã được ghi trước khi mở ảnh; xem lại chính c�
 
 ## Sequence sạch và điều chỉnh ngưỡng
 
-`sequence_02` có 0 cờ ở cả 6 luật. Để chắc đây là sequence sạch thật chứ không phải do ngưỡng quá lỏng, nhóm (P1) kiểm khoảng cách tới ngưỡng: lệch calibration tối đa 0.24° (ngưỡng 0.5°), chênh xe chạy − xe đỗ tối đa 4.5 px (cam03 frame 1, ngưỡng 6.0), size_cv = 0 và yaw jump = 0° ở cả 10 track, bước nhảy tâm tối đa 13.6 m/s (ngưỡng 30), không track nào có frame < 10 điểm LiDAR. Chạy lại seq02 với bộ ngưỡng siết (`moving_px` 4.0, `v_max_car_ms` 15, `size_cv` 0.01) vẫn 0 cờ, nên giữ nguyên ngưỡng, không hạ thêm để "kiếm cờ" trên seq02. Điều chỉnh đã làm so với mặc định (đều dựa trên phân bố 4 sequence, trước tag `lock-d27`): `moving_speed_ms` 1.0 → 3.0 (xe đỗ có tốc độ nhiễu tới 0.75 m/s, quá sát 1.0; số cờ 01..04 không đổi, chỉ tăng biên an toàn), `yaw_jump_deg` 120 → 90, `v_max_car_ms` 50 → 30 (gấp ~2 lần xe nhanh nhất 14.1 m/s). Không sửa ngưỡng sau tag `lock-d27`.
+`sequence_02` có 0 cờ ở cả 8 luật (6 luật gốc và 2 luật nhánh B). Để chắc đây là sequence sạch thật chứ không phải do ngưỡng quá lỏng, nhóm (P1) kiểm khoảng cách tới ngưỡng: lệch calibration tối đa 0.24° (ngưỡng 0.5°), chênh xe chạy − xe đỗ tối đa 4.5 px (cam03 frame 1, ngưỡng 6.0), size_cv = 0 và yaw jump = 0° ở cả 10 track, bước nhảy tâm tối đa 13.6 m/s (ngưỡng 30), không track nào có frame < 10 điểm LiDAR. Chạy lại seq02 với bộ ngưỡng siết (`moving_px` 4.0, `v_max_car_ms` 15, `size_cv` 0.01) vẫn 0 cờ, nên giữ nguyên ngưỡng, không hạ thêm để "kiếm cờ" trên seq02. Điều chỉnh đã làm so với mặc định (đều dựa trên phân bố 4 sequence, trước tag `lock-d27`): `moving_speed_ms` 1.0 → 3.0 (xe đỗ có tốc độ nhiễu tới 0.75 m/s, quá sát 1.0; số cờ 01..04 không đổi, chỉ tăng biên an toàn), `yaw_jump_deg` 120 → 90, `v_max_car_ms` 50 → 30 (gấp ~2 lần xe nhanh nhất 14.1 m/s). Không sửa ngưỡng sau tag `lock-d27`.
+
+## Sequence 05 (hold-out, sau tag `lock-d27`)
+
+Chạy một lần với ngưỡng đã khóa (commit `26b2fe2`), 3 cờ, xác nhận bằng 6 lượt đã ghi trong `audit_log.csv` (P5):
+
+| Luật | Camera / track | Frame | Đã xem | Đúng | Precision | Bằng chứng |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| calib_step | cam01 | 12–19 | 1 | 1 | 1/1 | Xe đỗ track 4: 2,9 px (frame 11) → 14,6 px (frame 12); xe chạy track 9: 11,4 px cùng chiều. Trung vị cam01 xe đỗ/xe chạy 2,3/2,1 px (frame 0–11) → 13,4/12,4 px (12–19); cam03, cam05 ≈ 2 px → calibration (`SNS`). |
+| implied_speed | track 3, 8 | 14–15 | 2 | 2 | 2/2 | Từ frame 15 track 3 nhận quỹ đạo xe chạy (x 14,3 → 13,6 m), track 8 nằm ở vị trí xe đỗ (x 18,9, y −6,1 m, dài 4,40 m) → đổi ID (`LBL`). |
+
+Tổng cộng 01–05: **11/11** cờ đúng trên **22/30** lượt mở ảnh.

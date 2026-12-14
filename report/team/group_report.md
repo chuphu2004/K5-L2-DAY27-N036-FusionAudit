@@ -56,4 +56,4 @@ Xác nhận trên ảnh (6 lượt): đúng/đã xem = **3/3**. cam01 frame 12 x
 - Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
 - Việt Anh (P1) chốt ngưỡng; Hân (P2) xuất bảng sức khỏe, cờ và 2 luật nhánh B; Tùng (P3) giữ nhật ký mở ảnh; Phong (P4) bảng xe đỗ / xe chạy theo camera và xác nhận seq04; Phú (P5) điều phối, chạy CVAT, tag `lock-d27`, hold-out.
 - Công cụ phụ trợ trên máy chung: tô màu point cloud theo độ cao trong `scripts/build_cvat_task.py` và nền tối `scripts/cvat_dark.py` để soát CVAT dễ hơn.
-- Phần cộng điểm Xưởng tính năng CVAT: `ket-qua/cvat_features.md` (đang làm).
+- Phần cộng điểm Xưởng tính năng CVAT: nhóm không làm (tùy chọn, không bị trừ).
