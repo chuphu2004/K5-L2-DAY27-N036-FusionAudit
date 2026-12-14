@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Day 27 · N036 · Kiểm định hợp nhất Camera–LiDAR</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; color: #1d2939; }
+  section { width: 1280px; height: 720px; padding: 48px 64px; page-break-after: always; position: relative; overflow: hidden; }
+  section:last-child { page-break-after: auto; }
+  h1 { font-size: 34px; margin: 0 0 6px; color: #1a3355; }
+  .sub { font-size: 18px; color: #667085; margin-bottom: 22px; }
+  .take { font-size: 22px; font-weight: 600; background: #eef4ff; border-left: 6px solid #2e548a; padding: 12px 18px; margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  th, td { border-bottom: 1px solid #e4e7ec; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #f2f4f7; font-weight: 600; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bad { color: #b42318; font-weight: 600; }
+  .ok { color: #2f8f5b; font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card { border: 1px solid #d0d5dd; border-radius: 10px; padding: 14px 18px; font-size: 17px; line-height: 1.45; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .foot { position: absolute; bottom: 20px; left: 64px; right: 64px; font-size: 13px; color: #98a2b3; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<section>
+  <h1>1 · Ngưỡng và lý do</h1>
+  <div class="sub">Chốt từ phân bố 41 track của <code>track_health_01..04.csv</code>, khóa tại tag <code>lock-d27</code> (771a07c)</div>
+  <div class="take">Mỗi ngưỡng đặt giữa khe hở của phân bố, không sát trung vị · <code>calib_deg</code> giữ 0,5°</div>
+  <table>
+    <tr><th>Ngưỡng</th><th>Giá trị</th><th>Căn cứ từ dữ liệu</th></tr>
+    <tr><td>calib_deg</td><td class="n">0,5°</td><td>Tiêu chí lô. 220 cam-frame bình thường tối đa 0,38°; seq01 cam03 1,03–1,16°</td></tr>
+    <tr><td>moving_px</td><td class="n">6,0 px</td><td>Chênh xe chạy − xe đỗ bình thường ≤ 4,5 px; seq03 cam05 6,3–13,8 px</td></tr>
+    <tr><td>moving_speed_ms</td><td class="n">3,0 m/s</td><td>Xe đỗ 0,36–0,75 m/s (nhiễu cuboid), xe chạy 6,77–13,36 m/s · mặc định 1,0 quá sát</td></tr>
+    <tr><td>size_cv</td><td class="n">0,05</td><td>38/41 track = 0; ID swap 0,021; seq01 track 3 = 0,111</td></tr>
+    <tr><td>yaw_jump_deg</td><td class="n">90°</td><td>40/41 track = 0°; một track 180°</td></tr>
+    <tr><td>v_max_car_ms</td><td class="n">30 m/s</td><td>Xe nhanh nhất 14,1 m/s; ID swap 84 m/s</td></tr>
+    <tr><td>points_drop_ratio · height_dev_m (nhánh B)</td><td class="n">0,5 · 0,3 m</td><td>Tỉ lệ điểm thấp nhất bình thường 0,70; chiều cao lệch tối đa 0,09 m</td></tr>
+  </table>
+  <div class="foot"><span>Nhóm N036 · Day 27 · Nhánh B</span><span>Nguồn: ket-qua/thresholds.yaml</span></div>
+</section>
+
+<section>
+  <h1>2 · Một cờ đúng, một ca suýt sai</h1>
+  <div class="sub">Precision đúng/đã xem: seq 01–04 <b>8/8</b> · seq 05 <b>3/3</b> · 22/30 lượt mở ảnh</div>
+  <div class="take">Không có cờ sai trong 11 cờ đã xem — chỗ dễ sai nhất là ngưỡng tốc độ mặc định quá sát xe đỗ</div>
+  <div class="cols">
+    <div class="card">
+      <h3 class="ok">Cờ đúng · seq01 <code>size_drift</code> track 3</h3>
+      Frame 9 → 10: chiều dài cuboid <b>4,35 → 5,44 m (+25 %)</b>, size_cv 0,111 (ngưỡng 0,05).<br>
+      Mở ảnh frame 9 và 10 trên cam01: hộp frame 10 tràn sang xe bên cạnh.<br>
+      Nguyên nhân: kích thước trôi · <b>LBL</b> · Rework frame 10–19.
+    </div>
+    <div class="card">
+      <h3 class="bad">Ca suýt sai · <code>moving_speed_ms</code> mặc định 1,0</h3>
+      Xe đỗ có tốc độ nhiễu tới <b>0,75 m/s</b>, chỉ cách 1,0 m/s một khoảng 0,25.<br>
+      Nhiễu cuboid lớn hơn một chút là xe đỗ bị tính thành xe chạy → <code>moving_only</code> so sai nhóm.<br>
+      Nâng lên <b>3,0 m/s</b> (giữa khe 0,75 → 6,77): số cờ 01–04 không đổi, khoảng cách tới xe đỗ tăng từ 0,25 lên 2,25 m/s.
+    </div>
+  </div>
+  <div class="foot"><span>Nhóm N036 · Day 27</span><span>Nguồn: flags_01..04.csv, audit_log.csv, check_report.md</span></div>
+</section>
+
+<section>
+  <h1>3 · Calibration hay đồng bộ?</h1>
+  <div class="sub">Trung vị độ lệch hình chiếu (px) theo nhóm xe, từ <code>residuals()</code>; xe chạy khi tốc độ &gt; 3,0 m/s</div>
+  <div class="take">Calibration: xe đỗ và xe chạy lệch như nhau · Đồng bộ: chỉ xe chạy lệch</div>
+  <table>
+    <tr><th>Sequence · camera</th><th>Khoảng frame</th><th>Xe đỗ</th><th>Xe chạy</th><th>Chênh</th><th>Kết luận</th></tr>
+    <tr><td>seq01 · cam03</td><td>10–19</td><td class="n">18,5</td><td class="n">20,4</td><td class="n">+1,9</td><td class="bad">Calibration (SNS), từ frame 8, 1,10°</td></tr>
+    <tr><td>seq03 · cam05</td><td>cả sequence</td><td class="n">2,1</td><td class="n">9,6</td><td class="n">+7,5</td><td class="bad">Đồng bộ (SNS), frame 0–9</td></tr>
+    <tr><td>seq05 · cam01</td><td>12–19</td><td class="n">13,4</td><td class="n">12,4</td><td class="n">−1,0</td><td class="bad">Calibration (SNS), từ frame 12, 0,75°</td></tr>
+    <tr><td>Các cặp còn lại</td><td>cả sequence</td><td class="n">1,6–3,1</td><td class="n">1,7–3,1</td><td class="n">≤ 1,5</td><td class="ok">Khớp</td></tr>
+  </table>
+  <div class="foot"><span>Nhóm N036 · Day 27 · Bảng nhánh B</span><span>Nguồn: check_report.md</span></div>
+</section>
+
+<section>
+  <h1>4 · Kết quả sequence 05 (hold-out)</h1>
+  <div class="sub">Chạy một lần sau tag <code>lock-d27</code> (26b2fe2), ngưỡng không đổi · xác nhận 6 lượt mở ảnh</div>
+  <div class="take">3 cờ · đúng/đã xem 3/3 · không sửa ngưỡng sau tag</div>
+  <table>
+    <tr><th>Luật</th><th>Camera / track</th><th>Frame</th><th>Số đo</th><th>Xác nhận</th></tr>
+    <tr><td>calib_step</td><td>cam01</td><td class="n">12–19</td><td>0,75° · xe đỗ 2,9 → 14,6 px, xe chạy 11,4 px cùng chiều</td><td class="ok">Đúng · Calibration</td></tr>
+    <tr><td>implied_speed</td><td>track 3 (xe đỗ)</td><td class="n">14–15</td><td>95 m/s · từ frame 15 nhận quỹ đạo xe chạy (x 14,3 → 13,6 m)</td><td class="ok">Đúng · Đổi ID</td></tr>
+    <tr><td>implied_speed</td><td>track 8 (xe chạy)</td><td class="n">14–15</td><td>91 m/s · từ frame 15 nằm ở vị trí xe đỗ (x 18,9, y −6,1 m)</td><td class="ok">Đúng · Đổi ID</td></tr>
+  </table>
+  <div class="foot"><span>Nhóm N036 · Day 27</span><span>Nguồn: flags_holdout.csv, audit_log.csv</span></div>
+</section>
+
+<section>
+  <h1>5 · Quyết định và điều kiện</h1>
+  <div class="sub">Theo đơn vị nhỏ nhất đúng · chi tiết trong <code>qc6.csv</code> và <code>decision.md</code></div>
+  <table>
+    <tr><th>Đơn vị</th><th>Quyết định</th><th>Điều kiện mở lại</th></tr>
+    <tr><td>seq01 cam03 từ frame 8</td><td class="bad">Rework · SNS</td><td>Hiệu chỉnh ngoại tham số, calib_step &lt; 0,5° trên frame 8–19</td></tr>
+    <tr><td>seq01 track 3 frame 10–19</td><td class="bad">Rework · LBL</td><td>Dài về ≈ 4,35 m, size_drift hết cờ</td></tr>
+    <tr><td>seq02 cả 3 camera</td><td class="ok">Release</td><td>0 cờ, siết ngưỡng vẫn 0 cờ</td></tr>
+    <tr><td>seq03 cam05 frame 0–9</td><td class="bad">Rework · SNS</td><td>Đồng bộ lại, chênh xe chạy − xe đỗ &lt; 6 px</td></tr>
+    <tr><td>seq03 track 2 frame 6–9 · track 4/6 từ frame 12</td><td class="bad">Rework · LBL</td><td>Yaw +180°, tách lại ID 4/6</td></tr>
+    <tr><td>seq04 track 5 · track 90 frame 4–11</td><td class="bad">Rework · LBL</td><td>Dài 9,50 → ≈ 4,77 m · xoá box ma (0 điểm LiDAR)</td></tr>
+    <tr><td>seq05 cam01 từ frame 12 · track 3/8 từ frame 15</td><td class="bad">Rework · SNS + LBL</td><td>calib_step &lt; 0,5° frame 12–19 · tách lại ID 3/8</td></tr>
+  </table>
+  <div class="foot"><span>Nhóm N036 · Day 27</span><span>Nguồn: qc6.csv, decision.md, group_report.md</span></div>
+</section>
+
+</body>
+</html>
