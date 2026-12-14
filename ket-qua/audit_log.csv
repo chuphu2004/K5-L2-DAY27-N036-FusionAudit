@@ -8,3 +8,8 @@ sequence_03,12,4,cam01,P3,"implied_speed: so track 4 với frame 11","frame 12: 
 sequence_03,11,6,cam01,P3,"implied_speed: theo dõi track 6","frame 11: track 6 còn trên xe trước khi đổi ID"
 sequence_03,12,6,cam01,P3,"implied_speed: so track 6 với frame 11","frame 12: track 6 đổi ID với track 4"
 sequence_03,5,2,cam01,P3,"yaw_flip: so hướng trước cờ với frame 6","frame 5 ngược hướng hộp so với frame 6; xác nhận đổi hướng giữa hai frame"
+sequence_01,7,4,cam03,P1,"calib_step: mốc trước lỗi, so với frame 8","frame 7 cam03: cuboid khớp xe; trung vị xe đỗ 1.5 px, xe chạy 3.5 px; track 4 lệch 1.2 px"
+sequence_01,8,4,cam03,P1,"calib_step: so xe đỗ và xe chạy trên cam03","frame 8 cam03: mọi cuboid dời sang trái; xe đỗ track 4 lệch 19.0 px, xe chạy track 7 lệch 23.6 px; trung vị đỗ 19.1 / chạy 22.2 px, lệch như nhau → calibration (SNS)"
+sequence_01,8,7,cam01,P1,"calib_step: camera đối chứng cùng frame","frame 8 cam01: cuboid khớp, mọi track ≤ 4.6 px → chỉ cam03 lỗi"
+sequence_01,9,3,cam01,P1,"size_drift: mốc trước lỗi","frame 9 cam01: box track 3 dài 4.35 m, ôm khít xe (lệch 3.0 px)"
+sequence_01,10,3,cam01,P1,"size_drift: kiểm box track 3","frame 10 cam01: box track 3 dài 5.44 m (+25%) trong khi LiDAR của xe vẫn 4.35 m; box tràn sang xe track 1 → lỗi gán nhãn (LBL)"
