@@ -44,7 +44,7 @@ Xác nhận trên ảnh (6 lượt): đúng/đã xem = **3/3**. cam01 frame 12 x
 | --- | --- | --- |
 | seq01 cam03 từ frame 8 | Rework (`SNS`) | Hiệu chỉnh lại ngoại tham số cam03, `calib_step` < 0,5° trên frame 8–19 |
 | seq01 track 3 frame 10–19 | Rework (`LBL`) | Sửa kích thước về trung vị frame 0–9 (dài ≈ 4,35 m), `size_drift` hết cờ |
-| seq01 cam01, cam05 (trừ track 3) | Release | — |
+| seq01 cam01, cam05 | Rework chỉ track 3 (`LBL`), không có lỗi camera | Như dòng track 3 ở trên; `qc6.csv` ghi Rework vì cuboid track 3 thấy trên cả ba camera |
 | seq02 cả 3 camera | Release | — |
 | seq03 cam05 frame 0–9 | Rework (`SNS`) | Đồng bộ lại timestamp, chênh xe chạy − xe đỗ < 6 px |
 | seq03 track 2 frame 6–9; track 4, 6 từ frame 12 | Rework (`LBL`) | Sửa yaw +180°, tách lại ID 4/6; `yaw_flip`, `implied_speed` hết cờ |
