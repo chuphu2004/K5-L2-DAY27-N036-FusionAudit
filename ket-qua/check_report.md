@@ -51,6 +51,8 @@ Theo nửa sequence, cam01 lần lượt có xe đỗ/xe chạy 2,32/2,34 px (fr
 
 Đây là **hai cờ chính thức trong `flags_04.csv`**, chưa được xác nhận bằng ảnh: `size_plausible` chỉ ra track 5 ở frame 0–19 (`l=9,50 m`, khoảng xe con 3,0–6,0 m); `no_support` chỉ ra track 90 ở frame 4–11 (`<10` điểm LiDAR trong box). Hai luật nhánh B `points_drop` và `height_class` không sinh cờ trên sequence này với ngưỡng đã chốt.
 
+Kiểm tra số điểm LiDAR trong box bằng cùng hàm của bộ luật: track 5 có **357–386 điểm/frame** trong đủ 20 frame, nên vấn đề cần xem là kích thước hoặc lớp xe, không phải thiếu hỗ trợ LiDAR; 9 track xe còn lại (không tính track 90) dài trung vị **4,25–4,79 m**. Track 90 có **0 điểm/frame trong cả 8 frame 4–11**; cần xem ảnh để phân biệt box ma với đối tượng thật không được LiDAR ghi nhận. Các số này chưa thay thế xác nhận bằng ảnh.
+
 Trước mỗi lượt mở ảnh trên CVAT, P4 báo P3 để ghi `audit_log.csv`; sau khi xem, P2 cập nhật `checked`/`correct` trong `flags_04.csv`. Chưa điền số cờ đúng/sai khi chưa có nhật ký xác nhận.
 
 Đề xuất hai lượt đầu cho P3 điều phối (chưa mở): `sequence_04` frame 0, `cam01`, track 5 để xem box dài 9,50 m có ôm đúng một xe không; frame 4, `cam01`, track 90 để xem vị trí box không có điểm LiDAR có xe thật trên ảnh không. Phép chiếu số học cho thấy hai box đều nằm trong ảnh `cam01` (1920 × 1020); đây chỉ là cách chọn góc nhìn trước khi mở, không phải bằng chứng xác nhận.
