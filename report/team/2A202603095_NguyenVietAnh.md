@@ -9,12 +9,12 @@
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-<!-- TODO sau T3: thay mọi dòng TODO bằng số thật từ track_health_0N.csv, flags_01.csv, audit_log.csv -->
+<!-- TODO trong T3: điền cờ đã xem trên CVAT (sau khi P3 ghi audit_log.csv) và hash commit -->
 
-- Ngưỡng đã đề xuất và con số làm căn cứ: TODO (ví dụ `size_cv: 0.05` vì N/M track < x, outlier y và z)
+- Ngưỡng đã đề xuất và con số làm căn cứ: chốt 6 ngưỡng trong `ket-qua/thresholds.yaml` từ 41 track của seq01–04. Ví dụ `size_cv: 0.05`: 38/41 track có size_cv = 0, seq03 track 4 và 6 = 0.021 (đổi 4.4%), seq01 track 3 = 0.111 (đổi 25%); luật cắt ở 10% nằm giữa. `moving_px: 6.0`: 220 cam-frame bình thường chênh xe chạy − xe đỗ tối đa 4.5 px, seq03 cam05 frame 0–9 chênh 6.3–13.8 px.
 - Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): TODO
-- Một lần đổi ý khi thấy số liệu mới: TODO
-- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: so độ lệch hình chiếu trung vị của xe đỗ và xe chạy trên cùng camera. Calibration: hai nhóm lệch như nhau, bước nhảy từ một frame rồi giữ. Đồng bộ: xe đỗ khớp, xe chạy lệch tăng theo tốc độ. Số đo seq01: TODO
+- Một lần đổi ý khi thấy số liệu mới: ban đầu định giữ `moving_speed_ms: 1.0` mặc định, nhưng bảng sức khỏe cho thấy xe đỗ vẫn có tốc độ trung vị tới 0.75 m/s (nhiễu cuboid) trong khi xe chạy chậm nhất 6.77 m/s, nên đổi sang 3.0 để nằm giữa khe. Chạy lại thấy số cờ 01..04 không đổi, nên đổi này chỉ tăng biên an toàn chứ không tạo cờ mới.
+- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: so độ lệch trung vị của xe đỗ và xe chạy trên cùng camera, cùng frame. seq01 cam03 frame 8: xe đỗ 19.1 px, xe chạy 22.2 px, lệch như nhau và giữ từ frame 8 đến 19 → calibration (`SNS`). seq03 cam05 frame 0: xe đỗ 1.6 px, xe chạy 15.0 px → đồng bộ thời gian (`SNS`/`PRC`).
 
 ## 3. Bằng chứng
 

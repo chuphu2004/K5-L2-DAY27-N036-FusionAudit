@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm N036 (P1 Việt Anh). Căn cứ: track_health_01..04.csv (41 track) + residual theo frame × camera (240 cặp cam-frame).
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: 220 cam-frame của 11 cặp cam×seq còn lại không frame nào vượt 0.5° (max 0.38°); seq01 cam03 lệch 1.03–1.16° liên tục 12 frame (8–19) nên 3 frame (0,3 s) chặn nhiễu 1 frame mà vẫn bắt kịp
+moving_px: 6.0          # lý do: chênh trung vị xe chạy − xe đỗ ở 220 cam-frame bình thường tối đa 4.5 px (seq02 cam03 f1); seq03 cam05 f0–9 chênh 6.3–13.8 px; 6.0 nằm giữa khe 4.5→6.3
+moving_speed_ms: 3.0    # lý do: 25/41 track xe đỗ có tốc độ trung vị 0.36–0.75 m/s (nhiễu cuboid), 16 track xe chạy 6.77–13.36 m/s; 3.0 nằm giữa khe 0.75→6.77, mặc định 1.0 quá sát xe đỗ
+size_cv: 0.05           # lý do: 38/41 track size_cv = 0; seq03 track 4 và 6 = 0.021 (đổi 4.2–4.4%, do ID swap, implied_speed đã bắt); seq01 track 3 = 0.111 (đổi 25%); luật cắt ở 2×0.05 = 10% nằm giữa 4.4% và 25%
+yaw_jump_deg: 90        # lý do: 40/41 track max_yaw_jump_deg = 0°, chỉ seq03 track 2 = 180° (lật hướng); xe thật ở 10 Hz quay < 10°/frame nên 90 cách xa cả hai phía
+v_max_car_ms: 30        # lý do: bước nhảy tâm lớn nhất của 39 track bình thường 14.1 m/s (seq01 track 10); seq03 track 4 và 6 nhảy 84.4–84.5 m/s; 30 ≈ 2× xe nhanh nhất, dưới 84 xa
+no_support_frames: 3    # lý do: 40/41 track có 0 frame < 10 điểm LiDAR; seq04 track 90 thiếu điểm 8/8 frame liên tiếp (4–11); 3 frame bỏ qua che khuất ngắn
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]

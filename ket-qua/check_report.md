@@ -35,4 +35,4 @@ Trước mỗi lượt mở ảnh trên CVAT, P4 báo P3 để ghi `audit_log.cs
 
 ## Sequence sạch và điều chỉnh ngưỡng
 
-Chờ `flags_01..04.csv` và lý do ngưỡng của P1 để ghi nhận sequence không có cờ, nếu có. Không sửa ngưỡng sau tag `lock-d27`.
+`sequence_02` có 0 cờ ở cả 6 luật. Để chắc đây là sequence sạch thật chứ không phải do ngưỡng quá lỏng, nhóm (P1) kiểm khoảng cách tới ngưỡng: lệch calibration tối đa 0.24° (ngưỡng 0.5°), chênh xe chạy − xe đỗ tối đa 4.5 px (cam03 frame 1, ngưỡng 6.0), size_cv = 0 và yaw jump = 0° ở cả 10 track, bước nhảy tâm tối đa 13.6 m/s (ngưỡng 30), không track nào có frame < 10 điểm LiDAR. Chạy lại seq02 với bộ ngưỡng siết (`moving_px` 4.0, `v_max_car_ms` 15, `size_cv` 0.01) vẫn 0 cờ, nên giữ nguyên ngưỡng, không hạ thêm để "kiếm cờ" trên seq02. Điều chỉnh đã làm so với mặc định (đều dựa trên phân bố 4 sequence, trước tag `lock-d27`): `moving_speed_ms` 1.0 → 3.0 (xe đỗ có tốc độ nhiễu tới 0.75 m/s, quá sát 1.0; số cờ 01..04 không đổi, chỉ tăng biên an toàn), `yaw_jump_deg` 120 → 90, `v_max_car_ms` 50 → 30 (gấp ~2 lần xe nhanh nhất 14.1 m/s). Không sửa ngưỡng sau tag `lock-d27`.
