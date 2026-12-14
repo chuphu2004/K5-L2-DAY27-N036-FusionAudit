@@ -2,7 +2,7 @@
 
 ## Precision theo luật
 
-Số cờ báo dưới đây là kết quả P4 chạy lại tám luật bằng `ket-qua/thresholds.yaml` trên bốn sequence, để đối chiếu với `flags_01..04.csv` P2 sẽ xuất. Chỉ tính cờ có `checked=yes` vào cột đã xem; precision ghi **đúng/đã xem**, không suy từ cờ chưa kiểm.
+Số cờ báo dưới đây đã đối chiếu với `flags_01..04.csv` do P2 xuất bằng `ket-qua/thresholds.yaml`: tổng cộng 8 cờ, khớp lần chạy kiểm độc lập của P4. Chỉ tính cờ có `checked=yes` vào cột đã xem; precision ghi **đúng/đã xem**, không suy từ cờ chưa kiểm.
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -49,9 +49,11 @@ Theo nửa sequence, cam01 lần lượt có xe đỗ/xe chạy 2,32/2,34 px (fr
 
 ## Ưu tiên kiểm chứng sequence 04
 
-Đây là **ứng viên từ số liệu**, chưa phải cờ đã xác nhận: với ngưỡng mặc định của script, `size_plausible` chỉ ra track 5 ở frame 0–19 (`l=9,50 m`, khoảng xe con 3,0–6,0 m); `no_support` chỉ ra track 90 ở frame 4–11 (`<10` điểm LiDAR trong box). Hai luật nhánh B `points_drop` và `height_class` không sinh cờ trên sequence này khi dùng ngưỡng mặc định. Kết quả chính thức phải lấy từ `ket-qua/flags_04.csv` do P2 chạy bằng `ket-qua/thresholds.yaml` đã chốt.
+Đây là **hai cờ chính thức trong `flags_04.csv`**, chưa được xác nhận bằng ảnh: `size_plausible` chỉ ra track 5 ở frame 0–19 (`l=9,50 m`, khoảng xe con 3,0–6,0 m); `no_support` chỉ ra track 90 ở frame 4–11 (`<10` điểm LiDAR trong box). Hai luật nhánh B `points_drop` và `height_class` không sinh cờ trên sequence này với ngưỡng đã chốt.
 
 Trước mỗi lượt mở ảnh trên CVAT, P4 báo P3 để ghi `audit_log.csv`; sau khi xem, P2 cập nhật `checked`/`correct` trong `flags_04.csv`. Chưa điền số cờ đúng/sai khi chưa có nhật ký xác nhận.
+
+Đề xuất hai lượt đầu cho P3 điều phối (chưa mở): `sequence_04` frame 0, `cam01`, track 5 để xem box dài 9,50 m có ôm đúng một xe không; frame 4, `cam01`, track 90 để xem vị trí box không có điểm LiDAR có xe thật trên ảnh không. Phép chiếu số học cho thấy hai box đều nằm trong ảnh `cam01` (1920 × 1020); đây chỉ là cách chọn góc nhìn trước khi mở, không phải bằng chứng xác nhận.
 
 ## Sequence sạch và điều chỉnh ngưỡng
 
