@@ -13,5 +13,5 @@ sequence_01,8,4,cam03,P1,"calib_step: so xe đỗ và xe chạy trên cam03","fr
 sequence_01,8,7,cam01,P1,"calib_step: camera đối chứng cùng frame","frame 8 cam01: cuboid khớp, mọi track ≤ 4.6 px → chỉ cam03 lỗi"
 sequence_01,9,3,cam01,P1,"size_drift: mốc trước lỗi","frame 9 cam01: box track 3 dài 4.35 m, ôm khít xe (lệch 3.0 px)"
 sequence_01,10,3,cam01,P1,"size_drift: kiểm box track 3","frame 10 cam01: box track 3 dài 5.44 m (+25%) trong khi LiDAR của xe vẫn 4.35 m; box tràn sang xe track 1 → lỗi gán nhãn (LBL)"
-sequence_04,0,5,cam01,P4,"size_plausible: xác nhận box track 5 có ôm một xe",
-sequence_04,4,90,cam01,P4,"no_support: xác nhận có xe thật tại box track 90",
+sequence_04,0,5,cam01,P4,"size_plausible: xác nhận box track 5 có ôm một xe","Có xe, nhưng box dài 9.50 m so với phần xe có LiDAR khoảng 4.77 m"
+sequence_04,4,90,cam01,P4,"no_support: xác nhận có xe thật tại box track 90","Box chủ yếu ở khoảng trống; 0 điểm LiDAR"
