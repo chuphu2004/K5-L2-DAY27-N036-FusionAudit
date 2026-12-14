@@ -87,6 +87,8 @@ def build_tracks_payload(labels_path, frame_map, label_id, track_id_spec_id=None
 def _client(args):
     from cvat_sdk import make_client
 
+    if os.environ.get("CVAT_TOKEN"):  # Personal Access Token (Bearer), bỏ qua --user/mật khẩu
+        return make_client(args.host, access_token=os.environ["CVAT_TOKEN"])
     secret = os.environ.get("CVAT_PASSWORD") or getpass.getpass("Mật khẩu CVAT: ")
     return make_client(args.host, credentials=(args.user, secret))
 
