@@ -10,6 +10,11 @@ Vai trò khớp với [TEAM.md](TEAM.md) (`P1`…`P5`). Môi trường (Python, 
 | P4 · Phong | Trưởng QC | `sequence_04` | `ket-qua/qc6.csv`, `ket-qua/decision.md`, bảng precision "đúng/đã xem" trong `check_report.md` |
 | P5 · Phú | Điều phối | `sequence_05` (hold-out, sau tag) | Giữ giờ, `ket-qua/present.pdf` (5 slide), `report/team/group_report.md`, tag `lock-d27`; điểm cộng `ket-qua/cvat_features.md` |
 
+**Phần thêm của nhánh B** (làm trong T3, xong trước phút 80 để vào tag `lock-d27`):
+
+- **Hân (P2):** thêm 2 luật mới vào `scripts/fusion_checks_l2.py` theo `rule_template()` (gợi ý: số điểm LiDAR trong box giảm đột ngột; chiều cao box bất thường theo lớp), chạy lại cờ 01..04.
+- **Phong (P4):** bảng độ lệch trung vị xe đỗ / xe chạy theo từng camera (cam01, cam03, cam05) trong `ket-qua/check_report.md`.
+
 **Mọi người:** tự viết `report/team/<MSSV>_<HoTen>.md` (chép từ `report/team/MSSV_HoTen.md`, đủ 3 câu Exit ticket) và tự nộp URL fork lên LMS.
 
 ## Theo chặng
