@@ -23,6 +23,7 @@ DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120,
+    "points_drop_ratio": 0.3, "height_dev_m": 0.4,  # branch B rules: points_drop, height_class
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -217,6 +218,58 @@ def rule_template(ctx):
         bad = [r["frame"] for r in rows if (r["z"] - r["h"] / 2) - (-1.8) > 0.3]
         for start, end in runs(bad):
             out.append(flag(ctx, "label", "floating", "bottom > 0.3 m above ground", "", tid, start, end))
+    return out
+
+
+def box_point_counts(ctx, rows):
+    """LiDAR points inside each cuboid of a track (road points ignored), cached per frame cloud."""
+    clouds = ctx.setdefault("clouds", {})
+    counts = {}
+    for row in rows:
+        if row["frame"] not in clouds:
+            clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
+        cloud = clouds[row["frame"]]
+        above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]
+        counts[row["frame"]] = points_in_box(above_floor, row)
+    return counts
+
+
+@rule("points_drop")
+def points_drop(ctx):
+    """Branch B: points inside a box fall suddenly vs the previous 3 frames (box slid off the object)."""
+    th, out = ctx["th"], []
+    for tid, rows in ctx["tracks"].items():
+        counts = box_point_counts(ctx, rows)
+        frames = sorted(counts)
+        bad, worst = [], {}
+        for i, frame in enumerate(frames):
+            ref = max((counts[f] for f in frames[max(0, i - 3):i]), default=0)
+            if ref >= th["min_points"] and counts[frame] < th["points_drop_ratio"] * ref:
+                bad.append(frame)
+                worst[frame] = (counts[frame], ref)
+        for start, end in runs(bad):
+            now, ref = min((worst[f] for f in range(start, end + 1) if f in worst), key=lambda c: c[0] / c[1])
+            out.append(flag(ctx, "label", "points_drop", f"{now} pts vs {ref} before", "", tid, start, end))
+    return out
+
+
+@rule("height_class")
+def height_class(ctx):
+    """Branch B: box height far from the median height of its class in this sequence."""
+    th, out = ctx["th"], []
+    by_cls = {}
+    for rows in ctx["tracks"].values():
+        for r in rows:
+            by_cls.setdefault(r.get("cls", ""), []).append(r["h"])
+    med = {cls: float(np.median(hs)) for cls, hs in by_cls.items()}
+    for tid, rows in ctx["tracks"].items():
+        bad = [r["frame"] for r in rows if abs(r["h"] - med[r.get("cls", "")]) > th["height_dev_m"]]
+        for start, end in runs(bad):
+            span = [r for r in rows if start <= r["frame"] <= end]
+            worst = max(span, key=lambda r: abs(r["h"] - med[r.get("cls", "")]))
+            cls = worst.get("cls", "")
+            out.append(flag(ctx, "label", "height_class",
+                            f"h={worst['h']:.2f} vs {cls} median {med[cls]:.2f}", "", tid, start, end))
     return out
 
 
