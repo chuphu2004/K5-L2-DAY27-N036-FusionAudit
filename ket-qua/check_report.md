@@ -4,46 +4,46 @@
 
 Số cờ báo dưới đây đã đối chiếu với `flags_01..04.csv` do P2 xuất bằng `ket-qua/thresholds.yaml`: tổng cộng 8 cờ, khớp lần chạy kiểm độc lập của P4. Chỉ chốt precision khi `checked`/`correct` trong cờ khớp với nhật ký xem ảnh. Precision ghi **đúng/đã xem**, không suy từ cờ chưa kiểm.
 
-| Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
-| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | P1 xem frame 7–8: cam03 từ khớp sang lệch, xe đỗ/chạy ở frame 8 lệch 19,1/22,2 px; P2 ghi `yes/yes`. |
-| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | P3 xem lại cam05: frame 0 track 7/3 lệch 18,4/1,6 px; frame 9 lệch 9,4/0,2 px. P2 ghi `yes/yes`. |
-| size_plausible | 04 | 1 | — | — | — | — | track 5, frame 0–19; chờ xác nhận. |
-| size_drift | 01 | 1 | 1 | 1 | 0 | 1/1 | P1 xem frame 9–10: box track 3 dài 4,35→5,44 m, tràn sang xe khác; P2 ghi `yes/yes`. |
-| yaw_flip | 03 | 1 | 1 | 1 | 0 | 1/1 | P3 so frame 5 và 6: track 2 đổi hướng cuboid; cờ đúng. |
-| implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | P3 so frame 11 và 12: track 4 và 6 đổi ID; hai cờ đúng. |
-| no_support | 04 | 1 | — | — | — | — | track 90, frame 4–11; chờ xác nhận. |
-| points_drop (nhánh B) | 01–04 | 0 | 0 | 0 | 0 | — | Không có cờ để xem. |
-| height_class (nhánh B) | 01–04 | 0 | 0 | 0 | 0 | — | Không có cờ để xem. |
+| Luật                   | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú                                                                                              |
+| ---------------------- | -------- | -----: | -----: | ---: | --: | ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| calib_step             | 01       |      1 |      1 |    1 |   0 | 1/1                     | P1 xem frame 7–8: cam03 từ khớp sang lệch, xe đỗ/chạy ở frame 8 lệch 19,1/22,2 px; P2 ghi `yes/yes`. |
+| moving_only            | 03       |      1 |      1 |    1 |   0 | 1/1                     | P3 xem lại cam05: frame 0 track 7/3 lệch 18,4/1,6 px; frame 9 lệch 9,4/0,2 px. P2 ghi `yes/yes`.     |
+| size_plausible         | 04       |      1 |      — |    — |   — | —                       | track 5, frame 0–19; chờ xác nhận.                                                                   |
+| size_drift             | 01       |      1 |      1 |    1 |   0 | 1/1                     | P1 xem frame 9–10: box track 3 dài 4,35→5,44 m, tràn sang xe khác; P2 ghi `yes/yes`.                 |
+| yaw_flip               | 03       |      1 |      1 |    1 |   0 | 1/1                     | P3 so frame 5 và 6: track 2 đổi hướng cuboid; cờ đúng.                                               |
+| implied_speed          | 03       |      2 |      2 |    2 |   0 | 2/2                     | P3 so frame 11 và 12: track 4 và 6 đổi ID; hai cờ đúng.                                              |
+| no_support             | 04       |      1 |      — |    — |   — | —                       | track 90, frame 4–11; chờ xác nhận.                                                                  |
+| points_drop (nhánh B)  | 01–04    |      0 |      0 |    0 |   0 | —                       | Không có cờ để xem.                                                                                  |
+| height_class (nhánh B) | 01–04    |      0 |      0 |    0 |   0 | —                       | Không có cờ để xem.                                                                                  |
 
 ## Độ lệch hình chiếu: xe đỗ và xe chạy theo camera
 
 Số dưới đây được tính từ `residuals()` trong `scripts/fusion_checks_l2.py` trên `sequence_01..04` hiện có, với `ket-qua/thresholds.yaml` đã chốt. Mỗi độ lệch là khoảng cách pixel giữa tâm cuboid 3D chiếu lên ảnh và tâm detection 2D gần nhất trong cổng ghép 120 px. Script phân xe chạy khi tốc độ track > 3,0 m/s. `n` là số quan sát frame × track có phép ghép, **không phải số lượt mở ảnh**.
 
 | Sequence | Camera | Xe đỗ: trung vị px (n) | Xe chạy: trung vị px (n) | Xe chạy trừ xe đỗ, px |
-| --- | --- | ---: | ---: | ---: |
-| 01 | cam01 | 2,41 (120) | 2,01 (69) | -0,40 |
-| 01 | cam03 | 15,84 (80) | 13,28 (69) | -2,56 |
-| 01 | cam05 | 2,44 (100) | 2,15 (60) | -0,29 |
-| 02 | cam01 | 1,70 (100) | 2,31 (70) | +0,61 |
-| 02 | cam03 | 1,60 (60) | 3,06 (71) | +1,46 |
-| 02 | cam05 | 2,07 (80) | 2,50 (60) | +0,43 |
-| 03 | cam01 | 2,19 (120) | 1,71 (69) | -0,48 |
-| 03 | cam03 | 2,05 (80) | 2,23 (69) | +0,18 |
-| 03 | cam05 | 2,08 (100) | 9,59 (61) | +7,51 |
-| 04 | cam01 | 2,58 (120) | 2,09 (76) | -0,49 |
-| 04 | cam03 | 1,79 (60) | 2,92 (76) | +1,13 |
-| 04 | cam05 | 3,08 (80) | 2,31 (63) | -0,77 |
+| -------- | ------ | ---------------------: | -----------------------: | --------------------: |
+| 01       | cam01  |             2,41 (120) |                2,01 (69) |                 -0,40 |
+| 01       | cam03  |             15,84 (80) |               13,28 (69) |                 -2,56 |
+| 01       | cam05  |             2,44 (100) |                2,15 (60) |                 -0,29 |
+| 02       | cam01  |             1,70 (100) |                2,31 (70) |                 +0,61 |
+| 02       | cam03  |              1,60 (60) |                3,06 (71) |                 +1,46 |
+| 02       | cam05  |              2,07 (80) |                2,50 (60) |                 +0,43 |
+| 03       | cam01  |             2,19 (120) |                1,71 (69) |                 -0,48 |
+| 03       | cam03  |              2,05 (80) |                2,23 (69) |                 +0,18 |
+| 03       | cam05  |             2,08 (100) |                9,59 (61) |                 +7,51 |
+| 04       | cam01  |             2,58 (120) |                2,09 (76) |                 -0,49 |
+| 04       | cam03  |              1,79 (60) |                2,92 (76) |                 +1,13 |
+| 04       | cam05  |              3,08 (80) |                2,31 (63) |                 -0,77 |
 
 `sequence_01` cam03 lệch ở cả hai nhóm xe; trong frame 10–19, trung vị xe đỗ/xe chạy là 18,52/20,37 px, phù hợp nghi vấn calibration từ khoảng frame 8 mà P1 đã nêu. `sequence_03` cam05 có xe đỗ 2,08 px và xe chạy 9,59 px; chênh 7,51 px phù hợp nghi vấn đồng bộ. Đây là chữ ký **từ số liệu**, cần đối chiếu cờ và CVAT trước khi xác nhận nguyên nhân.
 
 ### Chi tiết sequence 04 do P4 phụ trách
 
 | Camera | Xe đỗ: trung vị px (n) | Xe chạy: trung vị px (n) | Xe chạy trừ xe đỗ, px |
-| --- | ---: | ---: | ---: |
-| cam01 | 2,58 (120) | 2,09 (76) | -0,49 |
-| cam03 | 1,79 (60) | 2,92 (76) | +1,13 |
-| cam05 | 3,08 (80) | 2,31 (63) | -0,77 |
+| ------ | ---------------------: | -----------------------: | --------------------: |
+| cam01  |             2,58 (120) |                2,09 (76) |                 -0,49 |
+| cam03  |              1,79 (60) |                2,92 (76) |                 +1,13 |
+| cam05  |              3,08 (80) |                2,31 (63) |                 -0,77 |
 
 Theo nửa sequence, cam01 lần lượt có xe đỗ/xe chạy 2,32/2,34 px (frame 0–9) và 2,68/1,88 px (10–19); cam03 là 2,11/2,98 và 1,77/2,36 px; cam05 là 2,98/3,25 và 3,27/1,61 px. Chưa thấy khoảng chênh toàn sequence trên 6 px theo chữ ký `moving_only`. Trung vị toàn sequence có thể che khuất một đoạn lỗi ngắn; chưa kết luận Release trước khi xác nhận cờ và xem phạm vi frame.
 
@@ -58,7 +58,7 @@ P3 đã ghi trước hai lượt `sequence_04` frame 0/cam01/track 5 và frame 4
 - **Track 5, frame 0:** box 3D dài 9,50 m; phần điểm LiDAR phía trên mặt đường trong box chỉ trải khoảng 4,77 m theo trục dài. Có xe thật tại vùng hình chiếu và 378 điểm LiDAR hỗ trợ, nhưng chiều dài nhãn vượt xe khoảng 4,73 m. Cờ `size_plausible` được bằng chứng ảnh + LiDAR ủng hộ; nghi lỗi kích thước cuboid (`LBL`), không phải box ma.
 - **Track 90, frame 4:** vùng box chiếu lên `cam01` là x≈1297–1466, y≈518–597, chủ yếu ở khoảng trống giữa hai xe; 0 điểm LiDAR phía trên mặt đường trong box, và detection 2D gần tâm nhất cách 157,3 px (> cổng ghép 120 px). Cờ `no_support` được bằng chứng ảnh + LiDAR ủng hộ; nghi box ma (`LBL` hoặc `MDL`, tùy nguồn tạo nhãn).
 
-Đây là phép xem ảnh gốc với hình chiếu tính từ calibration; agent chưa tự thao tác giao diện CVAT. Đã chạy YOLO11x của `autolabel_yolov` trên đúng hai ảnh: mô hình trả về 0 detection ở cả hai. Ảnh lab là cảnh dựng bằng các khối màu, nên kết quả YOLO không đủ để xác nhận hoặc bác bỏ hai cờ; kết luận sơ bộ ở trên dựa vào ảnh gốc, calibration và LiDAR. Cần P4 đối chiếu lại cùng hai frame trong job CVAT, P3 hoàn thiện `finding`, rồi P2 điền `checked/correct` vào `flags_04.csv` trước khi chốt precision ở bảng trên. Không đưa ảnh hoặc ảnh chụp vào repo.
+Đây là phép xem ảnh gốc với hình chiếu tính từ calibration; kết luận sơ bộ ở trên dựa vào ảnh gốc, calibration và LiDAR. Cần P4 đối chiếu lại cùng hai frame trong job CVAT, P3 hoàn thiện `finding`, rồi P2 điền `checked/correct` vào `flags_04.csv` trước khi chốt precision ở bảng trên. Không đưa ảnh hoặc ảnh chụp vào repo.
 
 Hai lượt trên đã được ghi trước khi mở ảnh; xem lại chính các ảnh này để đối chiếu trong CVAT không tiêu thêm quỹ lượt.
 
