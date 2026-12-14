@@ -7,7 +7,9 @@ size_cv: 0.05           # lý do: 38/41 track size_cv = 0; seq03 track 4 và 6 =
 yaw_jump_deg: 90        # lý do: 40/41 track max_yaw_jump_deg = 0°, chỉ seq03 track 2 = 180° (lật hướng); xe thật ở 10 Hz quay < 10°/frame nên 90 cách xa cả hai phía
 v_max_car_ms: 30        # lý do: bước nhảy tâm lớn nhất của 39 track bình thường 14.1 m/s (seq01 track 10); seq03 track 4 và 6 nhảy 84.4–84.5 m/s; 30 ≈ 2× xe nhanh nhất, dưới 84 xa
 no_support_frames: 3    # lý do: 40/41 track có 0 frame < 10 điểm LiDAR; seq04 track 90 thiếu điểm 8/8 frame liên tiếp (4–11); 3 frame bỏ qua che khuất ngắn
+points_drop_ratio: 0.5  # lý do: nhánh B; 40 track có tham chiếu, số điểm trong box thấp nhất so với max 3 frame trước là 0.70 (seq02 track 7), còn lại ≥ 0.77; 0.5 chừa biên dưới 0.70 và vẫn bắt box mất quá nửa điểm (trượt khỏi xe)
+height_dev_m: 0.3       # lý do: nhánh B; 41 track Car lệch tối đa 0.09 m so với chiều cao trung vị lớp (1.49–1.53 m mỗi seq); 0.3 m ≈ 3× mức lệch lớn nhất, vẫn nhỏ hơn biên h 1.2–2.2 của size_plausible
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, points_drop, height_class]
