@@ -9,16 +9,16 @@
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-<!-- TODO trong T3: điền cờ đã xem trên CVAT (sau khi P3 ghi audit_log.csv) và hash commit -->
-
-- Ngưỡng đã đề xuất và con số làm căn cứ: chốt 6 ngưỡng trong `ket-qua/thresholds.yaml` từ 41 track của seq01–04. Ví dụ `size_cv: 0.05`: 38/41 track có size_cv = 0, seq03 track 4 và 6 = 0.021 (đổi 4.4%), seq01 track 3 = 0.111 (đổi 25%); luật cắt ở 10% nằm giữa. `moving_px: 6.0`: 220 cam-frame bình thường chênh xe chạy − xe đỗ tối đa 4.5 px, seq03 cam05 frame 0–9 chênh 6.3–13.8 px.
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): TODO
+- Ngưỡng đã đề xuất và con số làm căn cứ: chốt 6 ngưỡng gốc + 2 ngưỡng nhánh B (`points_drop_ratio`, `height_dev_m`) trong `ket-qua/thresholds.yaml` từ 41 track của seq01–04. Ví dụ `size_cv: 0.05`: 38/41 track có size_cv = 0, seq03 track 4 và 6 = 0.021 (đổi 4.4%), seq01 track 3 = 0.111 (đổi 25%); luật cắt ở 10% nằm giữa. `moving_px: 6.0`: 220 cam-frame bình thường chênh xe chạy − xe đỗ tối đa 4.5 px, seq03 cam05 frame 0–9 chênh 6.3–13.8 px.
+- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): xác nhận cả 2 cờ của seq01 (task CVAT `D27-N036-seq01`), 5 lượt mở ảnh.
+  - `calib_step` seq01 cam03 frame 8–19: **đúng**. Frame 8 cam03: mọi cuboid dời sang trái so với xe, xe đỗ track 4 lệch 18.9 px, track 6 lệch 19.1 px, xe chạy track 7 lệch 23.6 px, track 10 lệch 22.5 px (≈ 1.1°). Frame 7 cam03 mọi track ≤ 3.6 px, frame 8 cam01 ≤ 4.6 px. Xe đỗ lệch bằng xe chạy, bước nhảy từ frame 8 rồi giữ, chỉ cam03 → calibration, mã `SNS`.
+  - `size_drift` seq01 track 3 frame 10–19: **đúng**. Chiều dài box 4.35 m (frame 0–9) nhảy lên 5.44 m (+25%) từ frame 10, trong khi đám điểm LiDAR của xe vẫn dài 4.35 m ở frame 9 và 10; trên cam01 frame 10 box tràn khỏi thân xe sang xe track 1 → lỗi gán nhãn, mã `LBL`.
 - Một lần đổi ý khi thấy số liệu mới: ban đầu định giữ `moving_speed_ms: 1.0` mặc định, nhưng bảng sức khỏe cho thấy xe đỗ vẫn có tốc độ trung vị tới 0.75 m/s (nhiễu cuboid) trong khi xe chạy chậm nhất 6.77 m/s, nên đổi sang 3.0 để nằm giữa khe. Chạy lại thấy số cờ 01..04 không đổi, nên đổi này chỉ tăng biên an toàn chứ không tạo cờ mới.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: so độ lệch trung vị của xe đỗ và xe chạy trên cùng camera, cùng frame. seq01 cam03 frame 8: xe đỗ 19.1 px, xe chạy 22.2 px, lệch như nhau và giữ từ frame 8 đến 19 → calibration (`SNS`). seq03 cam05 frame 0: xe đỗ 1.6 px, xe chạy 15.0 px → đồng bộ thời gian (`SNS`/`PRC`).
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: `thresholds.yaml` (6 ngưỡng + lý do), đoạn "Sequence sạch và ngưỡng đã chỉnh" trong `check_report.md`, số liệu dòng `sequence_01` trong `qc6.csv`, slide 1 của `present.pdf`. Commit: TODO
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: `thresholds.yaml` (8 ngưỡng + lý do), đoạn "Sequence sạch và điều chỉnh ngưỡng" trong `check_report.md`, kết quả xác nhận 2 cờ trong `flags_01.csv` (5 lượt trong `audit_log.csv`, do P3 ghi), số liệu cho dòng `sequence_01` trong `qc6.csv` và slide 1 của `present.pdf`. Commit: `a971b9a` (TEAM.md, báo cáo), `0497f63` (ngưỡng, check_report), `5f54c58` (ngưỡng nhánh B).
 
 ## 4. Exit ticket (3 câu)
 
