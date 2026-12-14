@@ -1,6 +1,6 @@
 seq,frame,track_id,cam,reviewer,reason,finding
 sequence_03,0,7,cam05,P3,"moving_only: so với xe đỗ track 3 trên ảnh camera","xem lại frame 0 cam05: cuboid track 7 lệch nhẹ khỏi xe; track 3 khớp. Số đo: 18.4 px vs 1.6 px"
-sequence_03,9,7,cam05,P3,"moving_only: so với xe đỗ track 3 trên ảnh camera","frame 9 cam05: cuboid track 3 và 7 đều khớp xe trên ảnh"
+sequence_03,9,7,cam05,P3,"moving_only: so với xe đỗ track 3 trên ảnh camera","frame 9 cam05: track 7 lệch nhẹ (9.4 px), xe đỗ track 3 gần khớp (0.2 px)"
 sequence_03,6,2,cam01,P3,"yaw_flip: kiểm hướng cuboid","frame 6: cuboid track 2 ôm xe, hở nhẹ bên phải; hướng có vẻ ngược các xe khác"
 sequence_03,9,2,cam01,P3,"yaw_flip: so hướng cuboid qua frame","track 2 vẫn có vẻ ngược các xe khác; chưa thấy bằng chứng nó đổi hướng giữa frame 6 và 9"
 sequence_03,11,4,cam01,P3,"implied_speed: theo dõi track 4","frame 11: cuboid track 4 còn nằm trên xe"
